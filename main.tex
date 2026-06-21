@@ -1,0 +1,595 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+\usepackage{graphicx}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\usepackage[compact]{titlesec}
+% \usepackage{tabto}
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-0.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-3pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+\RequirePackage{xcolor}
+\definecolor{Body}{HTML}{000000}
+\definecolor{SecondaryBody}{HTML}{333333}
+\definecolor{LightBody}{HTML}{ffffff}
+\definecolor{LightIcons}{HTML}{ffffff}
+\definecolor{AccentBody}{HTML}{002256}
+\definecolor{Primary}{HTML}{27507d}
+
+\colorlet{primary}{Primary}
+\colorlet{accent_body}{AccentBody}
+\colorlet{body}{Body}
+\colorlet{secondary_body}{SecondaryBody}
+\colorlet{light_body}{LightBody}
+\colorlet{light_icons}{LightIcons}
+\newcommand{\cvpaper}[4]{%
+  % \smallskip
+  % \ifstrequal{#1}{}{}
+  {{\color{accent_body}\small\textbf{#1}}\hspace*{\fill}}
+    % \vspace{-4pt}
+    {\color{secondary_body}{#2}}\color{body}\par
+\vspace{-4pt}
+{\color{secondary_body}
+% \vspace{-4pt}
+\small
+{#3}} 
+% \hspace*{\fill}}
+%     % \vspace{-4pt}
+%     {\color{secondary_body}{#4}}\color{body}\par
+\color{body}\par
+  \normalsize\color{body}\par
+  \vspace{-0.1cm}
+% \vspace{-2pt}{\color{secondary_body}{#4}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-4pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \medium{\textbf{#1}} & \large{#2}\vspace{-1pt} \\
+      \small{#3} & \small{#4} 
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeSubheadingTeaching}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \medium{\textbf{#1}} & \large{#2}\vspace{0pt} \\
+      \small{#3} & \small{#4} 
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeSubheadingSchool}[4]{
+  \vspace{0pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \large{\textbf{#1}} & \large{#2}\vspace{0pt} \\
+      \small{#3} & \small{#4} 
+    \end{tabular*}\vspace{0pt}
+}
+
+\newcommand{\resumeSubheadingPositions}[2]{
+  \vspace{0pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \small{#1} & \small{#2} 
+    \end{tabular*}\vspace{0pt}
+}
+
+\newcommand{\resumeSubheadingmultiple}[5]{
+  \vspace{0pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \large{\textbf{#1}} & \large{#2} \\
+      \small{#3} & \small{#4} \\
+      \small{#5}
+    \end{tabular*}\vspace{0pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\large#1} & \textit{\large #2} 
+    \end{tabular*}\vspace{0pt}
+}
+
+\newcommand{\resumeSubheadingnew}[6]{
+  \vspace{0pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \large{\textbf{#1}} & \large{#2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+      \textit{\small#5}\\
+      \textit{\small#6}
+    \end{tabular*}\vspace{-3pt}
+}
+
+\newcommand{\resumeSubheadingnewnew}[4]{
+  \vspace{0pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \large{\textbf{#1}} & \large{#2} \vspace{2pt} \\
+      {\small#3} & {\small#4} \\
+    \end{tabular*}\vspace{0pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 
+    \end{tabular*}\vspace{0pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\titlespacing{\section}{0pt}{3ex}{2ex}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\medium}[1]{#1}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.1in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2pt}}
+
+\usepackage{xcolor} % if not already included
+
+\hypersetup{
+  colorlinks=true,   % use colored text instead of boxes
+  linkcolor=black,   % color for internal links (section refs, etc.)
+  citecolor=black,   % citations
+  urlcolor=blue,     % \url
+  filecolor=blue,    % \href to files
+  menucolor=blue,    % menus (rarely used)
+  anchorcolor=blue   % anchors
+}
+
+
+\makeatletter
+\@ifundefined{NOLINKS}{}{%
+  % 1) Disable live hyperlinks: keep visible text only
+  \renewcommand{\href}[2]{#2}
+  \renewcommand{\url}[1]{#1}
+  % Optional: hide link colors/boxes just in case
+  \hypersetup{hidelinks}
+}
+\makeatother
+
+\providecommand{\tag}[1]{[#1]} % normal build prints \tag{pdf}, [Code], etc.
+\makeatletter
+\@ifundefined{NOLINKS}{}{%
+  \renewcommand{\tag}[1]{}% no-links build drops them
+}
+\makeatother
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+\begin{document}
+
+\begin{center}
+    \textbf{\huge \scshape Parv Maheshwari} \\ \vspace{1pt}
+
+\href{https://parvmaheshwari.com}
+{
+    {\includegraphics[height=0.3cm]{web_icon_new.png}} parvmaheshwari.com
+}
+\href{https://github.com/Parv-Maheshwari}
+{
+    \includegraphics[width=0.57cm]{github_icon.jpg} Parv-Maheshwari
+}
+\href{https://www.linkedin.com/in/Parv-Maheshwari/}
+{
+    \includegraphics[width=0.3cm]{linkedin_icon.png} linkedin.com/in/Parv-Maheshwari/
+}\\
+\href{mailto:parvm@andrew.cmu.edu}
+{
+    \includegraphics[width=0.3cm]{email_icon.png} parvm@andrew.cmu.edu
+}
+\href{}
+{
+    \includegraphics[width=0.4cm]{phone_icon.png} +14122256816
+}
+\end{center}
+
+  
+%-----------EDUCATION-----------
+\section{\large{Education}}
+  \resumeSubHeadingListStart
+    \resumeSubheadingnewnew
+      {Carnegie Mellon University}{Pittsburgh, Pennsylvania,USA}
+      {\textbf{Major} : Ph.D in Robotics $\vert$ \textbf{GPA} : 4.14/4}{Expected July 2029}
+    \resumeSubheadingnewnew
+      {Indian Institute of Technology Kharagpur}{West Bengal, India}
+      {\textbf{Major} : Integrated M.Sc. (5 Year Program) in Mathematics and Computing $\vert$ \textbf{GPA} : 9.29/10}{May 2024}
+
+% \small{\textbf{GPA} :} \small{9.25/10}
+  \resumeSubHeadingListEnd
+\vspace{-0.35cm}
+
+%-----------EDUCATION-----------
+\section{\large{Primary Publications}}
+
+
+\begin{itemize}[leftmargin=4.5mm]
+    \item \cvpaper{AnyThermal: Towards Learning Universal Representations for Thermal Perception}{\href{https://arxiv.org/abs/2602.06203}{{[pdf]}}}{\textbf{P. Maheshwari} et al. accepted at \textbf{ICRA 2026}}{under review at \textbf{ICRA 2026}}
+    \item \cvpaper{PIAug - Physics Informed Augmentation for Learning Vehicle Dynamics for Off-Road Navigation}{\href{https://arxiv.org/abs/2311.00815}{{\tag{pdf}}}}{\textbf{P. Maheshwari} et al. under review as in the \textbf{Elsevier Book} - Artificial Intelligence Modeling for Dynamical Problems}{}
+    \item \cvpaper{ThermalDiffusion: Visual-to-Thermal Image-to-Image Translation for Autonomous Navigation}{\href{https://arxiv.org/abs/2506.20969}{{\tag{pdf}}}}{S. Bansal, W. Wang, Y. Liu, \textbf{P. Maheshwari}. accepted at Thermal Infrared in Robotics Workshop, \textbf{ICRA 2025}}{}
+    \item \cvpaper{TartanDrive 2.0: More Modalities and Better Infrastructure to Further Self-Supervised Learning Research in Off-Road Driving Tasks}{\href{https://ieeexplore.ieee.org/document/10611265}{{\tag{pdf}}}}{M. Sivaprakasam, \textbf{P. Maheshwari} et al. accepted at \textbf{ICRA 2024}}{Point}
+    \item \cvpaper{Multiple Waypoint Navigation in Indoor Environments}{\href{https://ieeexplore.ieee.org/document/10053921/}{{\tag{pdf}}}}{\textbf{P. Maheshwari*} et al. accepted at \textbf{2022 International Conference on Control and Robotics (ICCR)}}{Proposed a novel probabilistic path planner and an integrated adaptive MPC stack for efficient multiple-waypoint navigation.}
+    % \item \cvpaper{TartanDrive 1.5: Improving Large Multimodal Robotics Dataset Collection and Distribution}{\href{https://openreview.net/forum?id=7Y1pnhFJUT}{{\tag{pdf}}}}{M. Sivaprakasam, ..., \textbf{P. Maheshwari} et al. accepted in \textbf{ICRA 2023 Workshop} on Pretraining4Robotics Lightning 
+    % % and presented in \textbf{2022 NeurIPS Journal Track}
+    % }{}
+    \item \cvpaper{Local NMPC on Global Optimised Path for Autonomous Racing}{\href{https://arxiv.org/abs/2109.07105}{{\tag{pdf}}}}{\textbf{P. Maheshwari*} et al. accepted at \textbf{ICRA 2021 Workshop} - Opportunities and Challenges with Autonomous Racing}{Formulated a novel method to apply Nonlinear Model Predictive Control using an optimised path to Autonomous Racing}
+    % \item \cvpaper{[Re] Contrastive Learning of Socially-aware Motion Representations}{\href{https://zenodo.org/records/6574697}{{\tag{pdf}}}}{R. Sen, S. Sinha, A. Jha, \textbf{P. Maheshwari}  accepted in \textbf{RescienceC 2022} and presented at \textbf{2022 NeurIPS }
+    % }{Reproduced and ablated the original code of "Social NCE: Contrastive Learning of Socially-aware Motion Representations" by using a different framework - Pytorch Lightning and verified the results claimed by the authors.}
+    
+    
+\end{itemize}
+% \vspace{-0.3cm}
+% \hfill \footnotesize{* - Shared First Authorship}
+\vspace{-0.3cm}
+%-----------EXPERIENCE-----------
+\section{\large{Experience}}
+    \vspace{3pt}
+  \resumeSubHeadingListStart
+
+  \resumeSubheading
+  {Field AI}{Irvine, CA}
+  {\textbf{Robotics Research Intern} under  \href{https://www.linkedin.com/in/shehryar-khattak/}{{\small{Dr. Shehryar Khattak}}} and \href{https://www.ri.cmu.edu/ri-faculty/sebastian-scherer/}{{\small{Prof. Sebastian Scherer}}}}{May 2026 -- Present}
+  % \medskip
+  % \vspace{0.5cm}
+
+  %  {\small\vspace{0.25cm}\quad\
+  %  \textbf{Project:} TartanStar — \textbf{100+ hours} of time-synchronized multi-modal data (Stereo RGB, Thermal, Event, RADAR, LiDAR, IMU) across diverse environments and embodiments to advance foundation models for uncommon modalities
+  %  }
+
+  % \resumeItemListStart
+  %   \resumeItem{Built the multi-modal sensing platform with \textbf{hardware-synced triggers} for cameras and \textbf{PTP synchronization} for IMUs and LiDAR, ensuring tight temporal alignment across 6 modality families}
+  %   \resumeItem{Spearheading data collection across 4 embodiments (handheld, offroad ATV, bicycle, drone) and 4 environments (indoor, offroad, urban, transitions), achieving \textbf{10x the scale} of closest comparable datasets}
+  %   \resumeItem{First robotics dataset to combine Stereo Thermal, Event, and RADAR alongside RGB and LiDAR, targeting perception failures at night, in fog, and at high speed beyond the autonomous driving domain}
+  %   \resumeItem{Demonstrated thermal and RADAR foundation model performance is \textbf{bottlenecked by data diversity}, motivating the dataset's breadth-first design across environments and embodiments}
+  % \resumeItemListEnd
+
+   {\small\vspace{0.25cm}\quad\
+   \textbf{Project:} Pushing state-of-the-art offroad semantic segmentation - day and night - by fusing \textbf{RGB, Thermal, and Text} into a unified multi-modal alignment framework for closed- and open-vocabulary perception
+   }
+
+  \resumeItemListStart
+    \resumeItem{Established RGB-Thermal-Language alignment via extending AnyThermal on \textbf{RADIO backbone}}
+    \resumeItem{Achieved \textbf{state-of-the-art open-vocab RGB-T segmentation}, outperforming prior methods by \textbf{26\%}}
+    \resumeItem{Developing \textbf{uncertainty-aware anomaly detection} to fuse closed and open-vocab thermal segmentation}
+  \resumeItemListEnd
+    
+    \resumeSubheading
+      {AirLab, Robotics Institute}{Carnegie Mellon University}
+      {\textbf{Ph.D.} under  \href{http://www.wangwenshan.com/}{{\small{Dr. Wenshan Wang}}} and \href{https://www.ri.cmu.edu/ri-faculty/sebastian-scherer/}{{\small{Prof. Sebastian Scherer}}}}{August 2024 -- Present}
+      % \medskip
+      % \vspace{0.5cm}
+
+      {\small\vspace{0.25cm}\quad\
+       \textbf{Project:} Improved RGB-Thermal perception via a \textbf{multi-modal self-supervised backbone}, open-source RGB–T platform, and diverse dataset that together set new state-of-the-art and enable scalable, community-driven research
+       }
+
+      \resumeItemListStart
+        \resumeItem{Developed \textbf{\href{https://anythermal.github.io/}{AnyThermal}}, a task-agnostic thermal backbone trained via \textbf{cross-modal self-supervised distillation}, aligning RGB and thermal embeddings in a shared feature space using DINOv2-based models}
+        \resumeItem{Distilled \textbf{90k+ RGB-T pairs across 5 datasets} spanning multiple environments — aerial, urban, indoor, and offroad — yielding up to \textbf{36\% gains} on segmentation, depth estimation, and cross-modal place recognition}
+        \resumeItem{Built the first \textbf{open-source RGB-T data collection platform}, integrating Orin AGX, ZEDx and thermals with hardware time-sync and community-ready CAD/software release to lower barriers for thermal collection}
+        \resumeItem{Curated the TartanRGBT dataset with \textbf{16k+ registered RGB-T pairs} spanning urban, indoor, off-road, and park domains, providing rgb-thermal image registration and diversity to push thermal perception research}
+      \resumeItemListEnd
+
+       {\small\vspace{0.25cm}\quad\
+       \textbf{Project:} TartanStar — \textbf{100+ hours} of time-synchronized multi-modal data (Stereo RGB, Thermal, Event, RADAR, LiDAR, IMU) across diverse environments and embodiments to advance foundation models for uncommon modalities
+       }
+
+      \resumeItemListStart
+        \resumeItem{First robotics dataset to combine Stereo Thermal, Event, and RADAR alongside RGB and LiDAR, targeting perception failures at night, in fog, and at high speed beyond the autonomous driving domain}
+        \resumeItem{Built the multi-modal sensing platform with \textbf{hardware-synced triggers} for RGB-Thermal-Event cameras and \textbf{PTP synchronization} for IMUs and LiDAR, ensuring tight temporal alignment across 6 modality families}
+        \resumeItem{Spearheading data collection across 4 embodiments (handheld, offroad ATV, bicycle, drone) and 4 environments (indoor, offroad, urban, transitions), aimed at achieving \textbf{10x the scale} of closest comparable datasets}
+      \resumeItemListEnd
+      % \newpage
+       
+
+      % {\small\vspace{0.25cm}\quad\ \textbf{Project:} Odometry and Mapping capabilities for multi-robot teams in medical triage (DARPA Triage Challenge)}
+
+      %   \resumeItemListStart
+      %   \resumeItem{Led development of the SLAM module for ground autonomy on Boston Dynamics Spot; ported SuperOdometry (LiDAR-Inertial Odometry) to \textbf{ROS2} and built a \textbf{GPS–Odometry alignment} module using RANSAC}
+      %   \resumeItem{Implemented real-time \textbf{point cloud compression} using PCL and Octree and achieved streaming under 200 KBps}
+      %   \resumeItem{Designed \textbf{on-boot launch and fault-tolerant} restart infrastructur for camera drivers using ROS2 Lifecycle nodes}
+      %   \resumeItemListEnd
+
+        % \newpage
+      
+
+      \resumeSubheading
+      {AirLab, Robotics Institute}{Carnegie Mellon University}
+      {\textbf{Research Intern} under  \href{http://www.wangwenshan.com/}{{\small{Dr. Wenshan Wang}}} and \href{https://www.ri.cmu.edu/ri-faculty/sebastian-scherer/}{{\small{Prof. Sebastian Scherer}}} \href{https://drive.google.com/file/d/13Mapw5bGXBYoEF0FSFZUCCHVrl7xavjB/view?usp=sharing}{{\small{\tag{Certificate}}}}}{April 2022 -- July 2024}
+
+      {\small\vspace{0.25cm}\quad\ \textbf{Project:} Improving the accuracy of a data-driven vehicle dynamics in case of domain gap\vspace{-0.2cm}}
+      \resumeItemListStart
+
+        \resumeItem{Designed a novel framework by \textbf{augmenting the dataset using physics prior} while training a multi-modal net}
+        \resumeItem{Formulated the augmentation as a \textbf{Physics-Informed Neural Network} to enhance the generalisation capability}
+        \resumeItem{Improved real-time utility by \textbf{optimizing inference runtime by 6x} and GPU \textbf{memory requirements by 1.9x}}
+        \resumeItem{\textbf{Navigated 4x tighter tracking constraints} compared to a nominal model at out-of-domain velocities}
+      \resumeItemListEnd
+      % {\small\vspace{0.cm}\quad\ \textbf{Project:} Online System Identification for Off-Road Driving using past and future modalities \vspace{-0.2cm}}
+      % \resumeItemListStart
+      %   \resumeItem{Formulated a throttle-based vehicle model and performed traditional offline system identification for its parameters}
+      %   \resumeItem{Proposed an \textbf{online system identification} using multi-modal history of odometry, IMU combined with images}
+      %   \resumeItem{Collected 7 hours+ diverse data and \textbf{reduced the modeling error by 25\%} for a full-scale modified Yamaha ATV}
+      % \resumeItemListEnd
+      
+    
+    
+    % \resumeSubheading
+    %   {ARTPARK in collaboration with NOKIA}{IISc Bangalore}
+    %   {Summer Research Fellow under \href{https://eecs.iisc.ac.in/people/bharadwaj-amrutur/}{{\small{Prof. Amrutur Bharadwaj}}} $\vert$ \href{https://drive.google.com/file/d/1bb-XYZrSjtfGWFuu9PNjEl-c0s_V6Mxl/view?usp=sharing}{{\small{Certificate}}}}{May 2021 -- Sept 2021}
+    % %   \\ \vspace{6pt}
+    % %   \underline{\scriptsize{SLAM}}\\
+    % %   \vspace{-1pt}
+    
+    % {\small\vspace{0.25cm}\quad\ \textbf{Project:}  Use a high-performance network infrastructure to create a safe network-aware autonomy for multiple robots.\vspace{-0.2cm}}
+    %   \resumeItemListStart
+      
+    %     % \resumeItem{Objective: To use a high-performance network infrastructure to create a safe network-aware autonomy for multiple robots.}
+    %     \resumeItem{Developed a Multi-Robot Task Allocation module based on an \textbf{auction approach} to optimize total execution time}
+    %     \resumeItem{Implemented \textbf{Multi-Robot Path Planning} by extending the NAV2 library by improving TF and namespacing}
+    %     \resumeItem{Proposed a \textbf{novel decentralized algorithm to avoid other robots} using information received over the network}
+    %     \resumeItem{\textbf{Reduced the number of collisions by up to 71\%} in between 7 robots and this was  \href{https://srikrishna3118.github.io/files/FINAL_ICRA2022.pdf}{\textcolor{blue}{submitted}} at ICRA 2022}
+
+    %     % \resumeItem{Evaluated the novel collision avoidance algorithm on a networked version of the AWS Small Warehouse World in Gazebo.}
+    %   \resumeItemListEnd
+
+    \resumeSubheading
+      {Autonomous Ground Vehicle Research Group}{IIT Kharagpur}
+      {Undergraduate Researcher under \href{https://www.iitkgp.ac.in/department/MI/faculty/mi-dc}{{\small{Prof. Debashish Chakravarty}}} }{Mar 2020 -- May 2024}
+      \resumeItemListStart
+        \resumeItem{Developed a ROS-compatible Frenet-Optimal Trajectory \textbf{local planner} supporting static and \textbf{dynamic obstacles} and optimized its runtime by 6x using \textbf{parallel processing, OpenMP,} for sampling step and map updation}
+        \resumeItem{Spearheaded 2 of 43 accepted reports in \textbf{Machine Learning Reproducibility Challenge 2022} by implementing and ablating over \textbf{state-of-the-art} like socially aware motion representations and spatial planning via transformers}
+        \vspace{-0.04cm}
+        \resumeItem{Part of various \textbf{international competitions} like Indy Autonomous Challenge and IROS Navigation Challenge}
+      \resumeItemListEnd
+      
+  \resumeSubHeadingListEnd
+
+
+\section{\large{Achievements}}
+\vspace{2pt}
+{\scriptsize{GRADUATE}} \\
+{   $\>$$\>$2025 \qquad  \textbf{Awardee}, under Uber Presidential Fellowship \hfill Robotics Institute, CMU}
+
+{\scriptsize{UNDERGRADUATE}} \\
+% {International Competitions} \\
+\vspace{2pt}
+% \begin{tabular}{ l l l l r }
+  {   $\>$$\>$2022 \qquad  \textbf{Planning Team Lead}, Machine Learning Reproducibility Challenge \hfill Online} \\ 
+  {   $\>$$\>$2021 \qquad  \textbf{Winner}, IROS Navigation and Manipulation Challenge
+  \href{https://drive.google.com/file/d/1hKhXmr-5SLzMXLUQAbhlmWRKLivNg9KA/view?usp=sharing}
+    {
+        {\small{\tag{certificate} }}
+    }
+    \hfill Prague, Czech Republic} \\ 
+  {   $\>$$\>$2021 \qquad  \textbf{Participant}, Indy Autonomous Challenge  \hfill Indiana, USA} 
+  \\ 
+%   {   $\>$$\>$2021 \qquad  \textbf{Participant}, in University Rover Challenge  \hfill Utah, USA}\vspace{5pt} 
+% \end{tabular}
+
+% {\scriptsize{DOMESTIC}} \\
+% {Domestic Competitions} \\
+% \vspace{2pt}
+% \begin{tabular}{ l l l l r }
+  % {   $\>$$\>$2022 \qquad  \textbf{Winner}, Drone Swarm Challenge at Inter IIT Tech Meet 11.0
+  % \href{}
+  %   {
+  %       {\small{}}
+  %   }
+  %    \hfill Drona/IIT Kanpur} \\
+
+     {   $\>$$\>$2021 \qquad  \textbf{Awardee}, under Summer Research Fellowship Program 2021
+  \href{https://drive.google.com/file/d/1vaOioE8VRn_vihjQltR1QgbiHh3XA12G/view}
+    {
+        {\small{\tag{letter}}}
+    }
+     \hfill IAS/INSA/NASI} \\
+  
+%-----------PROJECTS-----------
+\section{\large{Projects}}
+    \vspace{5pt}
+    \resumeSubHeadingListStart
+    
+    \resumeSubheading
+      {Curriculum Learning for Autonomous Driving}{Carnegie Mellon University}
+      {Course Project for Introduction to Robot Learning \href{https://github.com/Parv-Maheshwari/torchdriveenv}{{\small{\tag{Code}}}} \href{https://drive.google.com/file/d/1uZDRNR7Wp3e5plbkRpaM557iNAi_2m3B/view?usp=sharing}{{\small{\tag{Report}}}} }{Dec 2020 -- May 2021}
+      \resumeItemListStart
+          % \resumeItem{Integrated curriculum learning into Soft Actor-Critic (SAC) for autonomous driving by designing a two-stage progression (no NPCs $\rightarrow$ multi-agent traffic), enabling faster convergence, improved stability, and better generalization.}
+          \resumeItem{Integrated \textbf{curriculum learning into Soft Actor-Critic (SAC)} for autonomous driving by designing a two-stage progression (no NPCs to multi-agent traffic), enabling faster convergence, improved stability, and generalization}
+        \resumeItem{Optimized training efficiency, \textbf{cut wall-clock training time by 46\%} (2.3 days to 1.24 days) while consistently achieving higher proficiency across metrics such as waypoints reached, off-road rate, and trajectory smoothness}
+    \resumeItemListEnd
+      
+    % \resumeSubheading
+    %   {Drone Swarm Challenge}{Drona \& IIT Kanpur}
+    %   {Inter IIT Tech Meet 11.0 \href{https://drive.google.com/file/d/1Jrs73KqYZjATp6r9PX9UY2zJu4vwbYh1/view}{{\small{\tag{Presentation}}}}
+    %   \href{https://github.com/team11-auto/Team11-Final-Drona}{{\small{\tag{Code}}}}
+    %   }{Dec 2022 - Feb 2023}
+    %   \resumeItemListStart
+    %     \resumeItem{Developed an \textbf{Aruco tag-based} state feedback and an adaptive PID controller for an indoor \textbf{multi-drone} system}
+    %     \resumeItem{Implemented a non ROS based \textbf{socket communication} with the flight controller using Python and socket library}
+    %   \resumeItemListEnd
+    \resumeSubheading
+      {Navigation and Manipulation in Unknown Environments}{Prague, Czech Republic}
+      {IROS-RSJ Navigation and Manipulation Challenge 2021 \href{https://roboticslab-uc3m.github.io/challenge-iros2021/}{{\small{\tag{Challenge}}}} \href{https://github.com/thisisjaskaran/multi-waypoint-indoor-navigation}{{\small{\tag{Code}}}}}{July 2021 -- Sep 2021}
+      \resumeItemListStart
+        % \resumeItem{Implemented LiDAR, GPS and IMU based exploration and mapping for real-time obstacle avoidance and control.}
+        \resumeItem{Designed a \textbf{probabilistic planner} capable of finding near-optimal global paths for \textbf{multiple waypoint} scenarios}
+        \resumeItem{Developed real-time 2D LiDAR mapping, with probabilistic planning and \textbf{adaptive MPC} for indoor navigation}
+      \resumeItemListEnd   
+    \resumeSubheading
+      {High Speed Navigation for Autonomous Racing}{Indiana Motor Speedway, Indiana}
+      {Indy Autonomous Challenge 2021 under \small{Prof Sohel Anwar}  \href{https://github.com/dvij542/IAC-Controls}{{\small{\tag{Code}}}} }{Dec 2020 -- May 2021}
+      \resumeItemListStart
+        
+        \resumeItem{Implemented a dynamic model-based Model Predictive Control using \textbf{Pacejka Model} for tire forces at high speed}
+        \resumeItem{Formulated \textbf{cost function} accounting for the optimal race line along with maneuvers like overtaking and drafting}
+        % \resumeItem{Performing non-linear optimization and learning-based monocular depth estimation for localization refinement.}
+      \resumeItemListEnd
+      
+    
+
+    % \resumeSubheading
+    %   {Batched Cholesky Decomposition using CUDA}{IIT Kharagpur}
+    %   {Term Project under \small{Prof Soumyajit Dey} $\vert$ \href{https://github.com/shubheshanand/HP3_Batched_Cholesky_Decomposition}{{\small{\tag{Code}}}} \href{https://drive.google.com/file/d/1u6JSFt_aClx81f-IuMunYd88p9ByHx4N/view?usp=sharing}{{\small{[Report]}}}}{ Jan 2021 -- April 2021}
+    %   \resumeItemListStart
+    %     \resumeItem{Programmed CUDA-accelerated Cholesky factorization for batch processing of small matrices (size $<=$ 100x100)}
+    %     \resumeItem{Improved performance by analyzing using Nvprof and formulating interleaved and chunked memory access}
+    %   \resumeItemListEnd
+
+    % \resumeSubheading
+    %   {Disease Checker Bot – Using Evolutionary Algorithms}{IIT Kharagpur}
+    %   {Term Project under \small{Prof Nirupam Chakraborti} $\vert$ \href{https://github.com/Parv-Maheshwari/disease-checker-bot/blob/main/GA_Project_disease_checking_bot.ipynb}{{\small{\tag{Code}}}} \href{https://drive.google.com/file/d/1gptxwXncc6l1k0_QJHMyym9OaRgTiM6v/view?usp=sharing}{{\small{[Report]}}}}{ Jan 2021 -- April 2021}
+    %   \resumeItemListStart
+    %     \resumeItem{Developed a primary healthcare disease checker bot and trained it on a customized dataset extracted from SymCat}
+    %     \resumeItem{Built a \textbf{combination of neural networks and evolutionary steps} – Selection, Crossover, and Mutation}
+    %   \resumeItemListEnd
+     
+    \resumeSubHeadingListEnd
+
+%   \section{\large{Academic Achievements}}
+% \begin{itemize}[leftmargin=0.15in, label={}]
+% {\item \textbf{Ranked 1 in a class of 58 in Major} {IIT Kharagpur. 2019 - Present} \vspace{3pt} \\
+% \textbf{Ranked 1 in Computer Science and Physics}
+%  {in High School, 2019} \vspace{3pt} \\
+%  \textbf{Top 0.3\% out of a total of 1.2 million candidates}
+%  {in the Joint Entrance Examination (Main), 2019} \vspace{3pt} \\}
+% \end{itemize}
+
+
+
+
+\section{\large{Technical Skills}}
+\textbf{Languages:} Python, C++, C, MATLAB \\
+\textbf{Frameworks/Platforms:} ROS2, ROS1, Webots, Intel RealSense \\
+\textbf{Libraries/Tools:} PyTorch, TensorFlow, CUDA, OpenCV, PCL, Eigen, OpenMP, NAV2, Git, Docker, Linux
+
+
+\bgroup
+\def\arraystretch{1.1}%  1 is the default, change whatever you need
+% \section{\large{Relevant Coursework} \hfill \small{* indicates ongoing}}
+% \textbf{Robotics:} SLAM, Introduction to Robot Learning, Mobile Robotics, Advanced Computer Vision* \\
+% \textbf{Computer Science:} Generative AI*, High Performance Parallel Programming, Data Structures \& Algorithms \\
+% \textbf{Mathematics:} Probability and Statistics, Linear Algebra, Partial Differential Equations, Operation Research \\
+
+
+% \begin{tabular}{l l l l }
+% %  {$\>$$\>$$\>$} & \textbf{{Electronics}} & {   } & \small{} \\ 
+  
+% %  {$\>$$\>$$\>$} & \textbf{} & {   } & \small{} \\ 
+%  {$\>$$\>$$\>$} & \textbf{{Robotics:}} & {   } & \footnotesize{Robot Localization and Mapping, Introduction to Robot Learning, Mobile Robotics, Computer Vision*} \vspace{0pt}\\
+%  {$\>$$\>$$\>$} & \textbf{{Computer Science:}} & {   } & \footnotesize{Introduction to Generative AI*, High Performance Parallel Programming, Data Structures and Algorithms} \vspace{0pt} \\
+%  {$\>$$\>$$\>$} & \textbf{{Mathematics:}} & {   } & \footnotesize{Probability and Statistics, Linear Algebra, Partial Differential Equations, Operation Research} \vspace{0pt} \\
+
+% \end{tabular}\\
+\egroup
+
+% \section{\large{Test Scores}}
+% \vspace{2pt}
+% % {\scriptsize{INTERNATIONAL}} \\
+% % {International Competitions} \\
+% % \vspace{2pt}
+% % \begin{tabular}{ l l l l r }
+% %   {   $\>$$\>$2022} & { \qquad  } & {\textbf{Participant}, in the University Rover Challenge} & { $\>$$\>$$\>$$\>$\qquad \qquad \qquad \qquad \qquad  } & {Utah, USA} \\ 
+%   {   $\>$$\>$GRE\quad\quad $\ $  Quant: 170/170 ; Verbal: 157/170 ; Writing: 4.0/6.0 
+%  \href{https://drive.google.com/file/d/1Ycq4DUatHvBZa8mXwHqqQhWqjpbGZ-EU/view?usp=drive_link}
+%     {
+%         {[score]}
+%     }}\\ 
+%   {   $\>$$\>$TOEFL \quad Reading: 30/30 ; Listening: 30/30 ; Speaking: 28/30 ; Writing: 24/30 \href{https://drive.google.com/file/d/1UR1vdUusSgOUP70SVWSKHxNpMOduBPEu/view?usp=drive_link}
+%     {
+%         {[score]}
+%     }}\\
+
+% % \footnotesize{(* indicates the course had a laboratory component, ** indicates online course)}
+
+% \section{\large{Volunteering and Teaching Experience}}
+% \vspace{3pt}
+%   \resumeSubHeadingListStart
+%     % \resumeSubheadingTeaching
+%     %   {Mars Rover Team Lead and SLAM Mentor}{IIT Kharagpur}
+%     %   {Autonomous Ground Vehicle Research Group}{May 2021 -- Present}
+%     %   \resumeItemListStart
+%     %     \resumeItem{Leading a team of 15 freshmen for the mechatronics design of the University Rover Challenge 2022 rover prototype.}
+%     %     \resumeItem{Leading a team of 8 first-year students for training in \emph{localisation in mapped environment} pipeline (SLAM module).}
+%     %   \resumeItemListEnd
+%     % \vspace{-3pt}
+%     \resumeSubheadingTeaching
+%       {Gopali Youth Welfare Society}{IIT Kharagpur}
+%       {Chief Fundrasing Officer
+%       $\vert$
+%       \href{https://drive.google.com/file/d/1KB3hdimBW1lKmZ0iT1xmUfLtIpQQWIPw/view?usp=sharing}
+%     {
+%         {\small{Certificate}}
+%     }
+%     }{Aug 2019 -- April 2023}
+%       \resumeItemListStart
+%         \resumeItem{Member of a student-run NGO providing free-of-cost \textbf{quality education} to 250 underprivileged students annually}
+%         \resumeItem{Spearheaded a team of 30 students to \textbf{raise INR 11 Million} and maintained
+%      relations with 4 corporate partners}
+     
+%       \resumeItemListEnd
+  \end{document}
